@@ -40,11 +40,7 @@ export default function Navbar() {
           }`}
         >
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative h-8 w-8 rounded-lg bg-gradient-to-br from-brand-blue via-brand-purple to-brand-orange shadow-[0_0_24px_-2px_rgba(168,85,247,0.6)]">
-              <div className="absolute inset-[2px] rounded-[7px] bg-ink-950 flex items-center justify-center">
-                <span className="font-display font-bold text-sm gradient-text">L</span>
-              </div>
-            </div>
+            <img src="/logo.png" alt="LekTech Logo" className="h-8 w-auto rounded-md shadow-[0_0_24px_-2px_rgba(168,85,247,0.6)]" />
             <span className="font-display font-semibold tracking-tight text-lg">
               LekTech
             </span>

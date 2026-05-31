@@ -20,7 +20,10 @@ export default function BookingProvider({ children }) {
   const [selectedDomain, setSelectedDomain] = useState(null);
 
   const openDetails = useCallback((data) => setModal({ kind: "details", data }), []);
-  const openBooking = useCallback((config) => setModal({ kind: "booking", config }), []);
+  const openBooking = useCallback((config) => {
+    const text = encodeURIComponent(`Hi LekTech, I want to ${config.title.toLowerCase()}.`);
+    window.open(`https://wa.me/918590670823?text=${text}`, '_blank');
+  }, []);
   const close = useCallback(() => setModal(null), []);
   const showToast = useCallback((message) => {
     setToast({ message });

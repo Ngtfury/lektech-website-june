@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container-x py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand-blue via-brand-purple to-brand-orange" />
+            <img src="/logo.png" alt="LekTech Logo" className="h-8 w-auto rounded-md" />
             <span className="font-display font-semibold text-xl">LekTech</span>
           </div>
           <p className="mt-4 text-white/60 max-w-md">
@@ -15,10 +15,17 @@ export default function Footer() {
             development, research, and design — all in one ecosystem.
           </p>
           <div className="flex gap-3 mt-5">
-            {[Twitter, Linkedin, Instagram, Github].map((Icon, i) => (
+            {[
+              { Icon: Twitter, href: "#" },
+              { Icon: Linkedin, href: "#" },
+              { Icon: Instagram, href: "https://www.instagram.com/lektechpvtltd" },
+              { Icon: Github, href: "#" },
+            ].map(({ Icon, href }, i) => (
               <a
                 key={i}
-                href="#"
+                href={href}
+                target={href !== "#" ? "_blank" : undefined}
+                rel="noreferrer"
                 className="h-9 w-9 rounded-full glass flex items-center justify-center hover:bg-white/10 transition"
                 aria-label="social"
               >
@@ -42,9 +49,9 @@ export default function Footer() {
         <div>
           <p className="eyebrow mb-3">Contact</p>
           <ul className="space-y-2 text-white/70 text-sm">
-            <li>hello@lektech.io</li>
-            <li>+91 00000 00000</li>
-            <li>Bengaluru, India</li>
+            <li>lektechpvtltd@gmail.com</li>
+            <li>+91 8590670823</li>
+            <li>Ernakulam, Kozhikode</li>
           </ul>
         </div>
       </div>

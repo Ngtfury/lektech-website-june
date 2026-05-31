@@ -23,9 +23,9 @@ export default function ContactSection() {
         <div className="mt-12 grid lg:grid-cols-5 gap-6">
           <div className="lg:col-span-2 space-y-4">
             {[
-              { icon: Mail, label: "Email", value: "hello@lektech.io", href: "mailto:hello@lektech.io" },
-              { icon: Phone, label: "Phone", value: "+91 00000 00000", href: "tel:+910000000000" },
-              { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: "https://wa.me/910000000000" },
+              { icon: Mail, label: "Email", value: "lektechpvtltd@gmail.com", href: "mailto:lektechpvtltd@gmail.com" },
+              { icon: Phone, label: "Phone", value: "+91 8590670823", href: "tel:+918590670823" },
+              { icon: MessageCircle, label: "WhatsApp", value: "Chat with us", href: "https://wa.me/918590670823?text=Hi%20LekTech%2C%20I%20have%20an%20inquiry." },
             ].map((c) => (
               <motion.a
                 key={c.label}
@@ -47,7 +47,7 @@ export default function ContactSection() {
               </motion.a>
             ))}
             <a
-              href="https://wa.me/910000000000"
+              href="https://wa.me/918590670823?text=Hi%20LekTech%2C%20I%20have%20an%20inquiry."
               target="_blank"
               rel="noreferrer"
               className="btn-primary w-full justify-center"
@@ -57,7 +57,12 @@ export default function ContactSection() {
           </div>
 
           <form
-            onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+            onSubmit={(e) => { 
+              e.preventDefault(); 
+              const text = encodeURIComponent(`Hi LekTech,\n\nName: ${form.name}\nEmail: ${form.email}\nMessage: ${form.message}`);
+              window.open(`https://wa.me/918590670823?text=${text}`, '_blank');
+              setSent(true); 
+            }}
             className="lg:col-span-3 glass card-border rounded-3xl p-6 md:p-8"
           >
             {sent ? (

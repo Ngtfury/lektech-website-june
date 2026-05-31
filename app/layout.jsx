@@ -25,6 +25,11 @@ export const metadata = {
   title: "LekTech — You don't just learn technology. You build the future.",
   description:
     "LekTech is an IT services company and EdTech platform — education, development, research, and design. Join our internship program and build the future.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   metadataBase: new URL("https://lektech.example"),
   openGraph: {
     title: "LekTech",
