@@ -1,0 +1,21 @@
+[
+  {
+    "id": "1777992678508-69o5kp",
+    "createdAt": "2026-05-05T14:51:18.508Z",
+    "item": {
+      "id": "kit-mern",
+      "title": "MERN Starter Kit",
+      "desc": "Production-grade Next.js + Express + Mongo template with auth, payments, and CI.",
+      "price": 1499,
+      "tag": "Template",
+      "color": "from-brand-purple to-brand-pink"
+    },
+    "customer": {},
+    "order": {
+      "id": "demo_1777992678504",
+      "amount": 149900,
+      "currency": "INR",
+      "status": "demo"
+    }
+  }
+]

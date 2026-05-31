@@ -1,0 +1,50 @@
+// Production database schema (reference). Current dev mode uses /lib/storage.js
+// (file-backed JSON) so no migrations are required to run the app locally.
+//
+// To migrate to Postgres:
+//   1) npm i -D prisma && npm i @prisma/client
+//   2) npx prisma migrate dev --name init
+//   3) Replace storage.js calls with `prisma.<model>.create/...`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Application {
+  id        String   @id @default(cuid())
+  kind      String   // "course" | "internship" | "web" | "mobile" | "research" | "design"
+  source    String?
+  data      Json
+  status    String   @default("new") // new | contacted | converted | rejected
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  itemId        String
+  itemTitle     String
+  amount        Int
+  currency      String   @default("INR")
+  customerName  String?
+  customerEmail String?
+  customerPhone String?
+  razorpayOrder Json?
+  status        String   @default("created") // created | paid | failed | refunded
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ChatLog {
+  id        String   @id @default(cuid())
+  sessionId String
+  role      String   // user | assistant
+  content   String
+  meta      Json?
+  createdAt DateTime @default(now())
+}
